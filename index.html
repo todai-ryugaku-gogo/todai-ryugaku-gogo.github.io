@@ -47,6 +47,7 @@
 	<script src="js/header.js" defer></script>
 	<script src="js/footer.js" defer></script>
 	<script src="js/script.js" defer></script>
+	<script src="js/events-carousel.js" defer></script>
 </head>
 
 <body class="page-home">
@@ -61,6 +62,16 @@
 					data-jp='"東大生の留学を<br class="sp-only">もっと身近に"'>
 					"Making study abroad more accessible for UTokyo students"
 				</h1>
+			</div>
+		</section>
+
+		<section class="content-section upcoming-section">
+			<h2 class="upcoming-title" data-en="Upcoming Events" data-jp="開催予定のイベント">Upcoming Events</h2>
+		
+			<div class="carousel">
+				<button type="button" class="carousel-arrow carousel-prev" aria-label="Previous">◀</button>
+				<div class="carousel-track" id="upcoming-events-track" tabindex="0"></div>
+				<button type="button" class="carousel-arrow carousel-next" aria-label="Next">▶</button>
 			</div>
 		</section>
 
@@ -81,11 +92,10 @@
 					We are dedicated to helping students take their first step toward studying overseas.
 				</p>
 			</div>
-
-			<figure class="section-image">
-				<img src="images/logo.png" data-en-src="images/logo.png" data-jp-src="images/logo_jp.png"
-					alt="Todai Study Abroad GoGo logo">
-			</figure>
+				<figure class="section-image">
+					<img src="images/logo.png" data-en-src="images/logo.png" data-jp-src="images/logo_jp.png"
+						alt="Todai Study Abroad GoGo logo">
+				</figure>
 		</section>
 
 		<section class="content-section study-abroad-overview">

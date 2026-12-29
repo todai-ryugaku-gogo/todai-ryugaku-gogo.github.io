@@ -11,7 +11,6 @@ document.addEventListener("DOMContentLoaded", function () {
 /* =========================================================
    1. Mobile navigation menu
    ========================================================= */
-
 function setupMobileNavigation() {
 	const menuButton = document.querySelector(".menu-toggle");
 	const navList = document.querySelector(".nav-list");
@@ -24,21 +23,44 @@ function setupMobileNavigation() {
 	menuButton.setAttribute("aria-controls", "main-navigation-list");
 	menuButton.setAttribute("aria-expanded", "false");
 
+	const labels = {
+		jp: { open: "メニューを開く", close: "メニューを閉じる" },
+		en: { open: "Open navigation menu", close: "Close navigation menu" }
+	};
+
+	function updateLabel() {
+		const lang = localStorage.getItem("preferredLanguage") === "en" ? "en" : "jp";
+		const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+		menuButton.setAttribute("aria-label", isOpen ? labels[lang].close : labels[lang].open);
+	}
+
+	function setOpen(open) {
+		navList.classList.toggle("is-open", open);
+		menuButton.setAttribute("aria-expanded", String(open));
+		updateLabel();
+	}
+
 	menuButton.addEventListener("click", function () {
-		const menuIsOpen = navList.classList.toggle("is-open");
+		setOpen(!navList.classList.contains("is-open"));
+	});
 
-		menuButton.setAttribute("aria-expanded", menuIsOpen);
-
-		if (menuIsOpen) {
-			const currentLanguage = localStorage.getItem("preferredLanguage") || "en";
-			menuButton.textContent = currentLanguage === "jp" ? "閉じる" : "Close";
-		} else {
-			const currentLanguage = localStorage.getItem("preferredLanguage") || "en";
-			menuButton.textContent = currentLanguage === "jp" ? "メニュー" : "Menu";
+	// Escapeキーで閉じる
+	document.addEventListener("keydown", function (event) {
+		if (event.key === "Escape" && navList.classList.contains("is-open")) {
+			setOpen(false);
 		}
 	});
-}
 
+	// 画面が広くなったら（PC表示になったら）閉じた状態に戻す
+	window.addEventListener("resize", function () {
+		if (window.innerWidth > 800 && navList.classList.contains("is-open")) {
+			setOpen(false);
+		}
+	});
+
+	document.addEventListener("languagechange", updateLabel);
+	updateLabel();
+}
 
 /* =========================================================
    2. Event filtering on events.html
@@ -229,6 +251,7 @@ function setupLanguageSwitcher() {
 
 			document.documentElement.lang = selectedLanguage === "jp" ? "ja" : "en";
 			localStorage.setItem("preferredLanguage", selectedLanguage);
+			document.dispatchEvent(new CustomEvent("languagechange", { detail: selectedLanguage }));
 		});
 	});
 

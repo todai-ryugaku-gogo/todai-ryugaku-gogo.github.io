@@ -31,8 +31,10 @@
 		</div>
 
 		<nav class="primary-navigation" aria-label="Main navigation">
-			<button class="menu-toggle" type="button" aria-label="Open navigation menu" data-en="Menu" data-jp="メニュー">
-				Menu
+			<button class="menu-toggle" type="button" aria-label="メニューを開く">
+				<span class="menu-toggle-bar"></span>
+				<span class="menu-toggle-bar"></span>
+				<span class="menu-toggle-bar"></span>
 			</button>
 
 			<ul class="nav-list">

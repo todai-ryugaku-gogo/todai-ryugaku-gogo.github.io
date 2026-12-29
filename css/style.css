@@ -343,7 +343,7 @@ ol {
 	margin: 0;
 }
 
-.information-notice p + p {
+.information-notice p+p {
 	margin-top: 0.6rem;
 }
 
@@ -1074,4 +1074,826 @@ ol {
 .active-language {
 	background-color: var(--color-primary);
 	color: white;
+}
+
+/* =========================================================
+   Upcoming events carousel (home)
+   ========================================================= */
+
+.upcoming-section .upcoming-title {
+	font-size: clamp(1.6rem, 3vw, 2.2rem);
+	font-weight: 400;
+}
+
+.carousel {
+	position: relative;
+}
+
+.carousel-track {
+	display: flex;
+	gap: 1rem;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	padding: 0.25rem 0.1rem 0.75rem;
+}
+
+.carousel-track::-webkit-scrollbar {
+	display: none;
+}
+
+/* ---- カード ---- */
+.upcoming-card {
+	flex: 0 0 280px;
+	scroll-snap-align: start;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background-color: var(--color-white);
+	border: 1px solid var(--color-border);
+	border-radius: 1.2rem;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+	/* 下からフェードイン（JSが .is-visible を付ける） */
+	opacity: 0;
+	transform: translateY(40px);
+	transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.upcoming-card.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* ---- 画像＋右上バッジ ---- */
+.upcoming-card-media {
+	position: relative;
+}
+
+.upcoming-card-media img,
+.upcoming-card-noimage {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	background-color: var(--color-light-blue);
+}
+
+/* ---- 日付の下の行：バッジ + 場所 ---- */
+.upcoming-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.3rem 0.5rem;
+	margin: 0 0 0.5rem;
+}
+
+.upcoming-badge {
+	flex: none;
+	padding: 0 0.65rem;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	font-size: 0.72rem;
+	font-weight: 700;
+	line-height: 1.6;
+}
+
+.badge-inperson {
+	color: var(--color-primary);
+	background-color: var(--color-light-blue);
+}
+
+.badge-online {
+	color: #2e9e5b;
+	background-color: #e9f7ef;
+}
+
+.upcoming-location {
+	font-size: 0.8rem;
+	line-height: 1.5;
+	color: var(--color-muted);
+}
+
+/* ---- カード本文 ---- */
+.upcoming-card-body {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	padding: 0.9rem 1rem 1rem;
+}
+
+.upcoming-date {
+	margin: 0 0 0.2rem;
+	color: var(--color-primary);
+	font-size: 0.85rem;
+	font-weight: 700;
+}
+
+.upcoming-card h3 {
+	margin: 0 0 0.3rem;
+	font-size: 1.1rem;
+}
+
+.upcoming-card-body p:not(.upcoming-date) {
+	margin: 0 0 0.75rem;
+	font-size: 0.85rem;
+	line-height: 1.6;
+	color: var(--color-muted);
+}
+
+.upcoming-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.3rem 0.9rem 0.3rem 0.7rem;
+	border-radius: 999px;
+	background-color: var(--color-primary);
+	color: var(--color-white);
+	font-size: 0.8rem;
+	font-weight: 500;
+}
+
+/* ボタンをまとめてカード下部に揃える（入りきらなければ折り返す） */
+.upcoming-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: auto;
+}
+
+.upcoming-link-icon {
+	flex: none;
+	width: 1.1rem;
+	height: 1.1rem;
+	object-fit: contain;
+}
+
+.upcoming-link:hover,
+.upcoming-link:focus {
+	background-color: var(--color-primary-dark);
+	color: var(--color-white);
+	text-decoration: none;
+}
+
+.carousel-message {
+	margin: 0;
+	padding: 1rem 0;
+	color: var(--color-muted);
+}
+
+/* ---- 矢印 ---- */
+.carousel-arrow {
+	position: absolute;
+	top: 40%;
+	z-index: 2;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 1px solid var(--color-border);
+	border-radius: 50%;
+	background-color: var(--color-white);
+	color: var(--color-primary);
+	font-size: 0.8rem;
+	cursor: pointer;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+	transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.carousel-arrow:hover:not(:disabled) {
+	background-color: var(--color-light-blue);
+}
+
+.carousel-arrow:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+
+.carousel-arrow[hidden] {
+	display: none;
+}
+
+.carousel-prev {
+	left: -14px;
+}
+
+.carousel-next {
+	right: -14px;
+}
+
+@media screen and (max-width: 800px) {
+	.upcoming-card {
+		flex-basis: min(80%, 280px);
+	}
+
+	.carousel-prev {
+		left: -6px;
+	}
+
+	.carousel-next {
+		right: -6px;
+	}
+}
+
+/* =========================================================
+   Loading skeleton (upcoming events)
+   ========================================================= */
+
+.skeleton-card {
+	pointer-events: none;
+}
+
+.skeleton-block {
+	display: block;
+	background: linear-gradient(90deg,
+			#ececec 25%,
+			#f7f7f7 50%,
+			#ececec 75%);
+	background-size: 200% 100%;
+	animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-line {
+	height: 0.8rem;
+	margin-bottom: 0.6rem;
+	border-radius: 999px;
+}
+
+.skeleton-date {
+	width: 40%;
+}
+
+.skeleton-title {
+	height: 1.1rem;
+	width: 75%;
+	margin-bottom: 0.5rem;
+}
+
+.skeleton-short {
+	width: 55%;
+}
+
+.skeleton-button {
+	width: 8rem;
+	height: 1.7rem;
+	margin-top: 0.4rem;
+	border-radius: 999px;
+}
+
+@keyframes skeleton-shimmer {
+	0% {
+		background-position: 200% 0;
+	}
+
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+/* 動きを減らす設定の人にはアニメーションを止める */
+@media (prefers-reduced-motion: reduce) {
+	.skeleton-block {
+		animation: none;
+	}
+}
+
+/* =========================================================
+   Unified roundness (matches the upcoming-event cards)
+   ========================================================= */
+
+:root {
+	--radius-card: 1.2rem;
+	/* イベントカードと同じ角丸 */
+	--radius-pill: 999px;
+	/* イベントカードのInstagramボタンと同じ丸み */
+}
+
+/* ---- ボタン類をすべてpill型（完全な丸み）に ---- */
+.button-link,
+.back-button,
+.language-button,
+.menu-toggle,
+.event-filter button {
+	border-radius: var(--radius-pill);
+}
+
+/* 丸みが増えた分、矢印を内側に寄せて端で切れて見えないようにする */
+.button-link::after {
+	right: 1.4rem;
+}
+
+.back-button::before {
+	left: 1.1rem;
+}
+
+/* 言語切り替え（JP / EN）の横幅を少し広げてバランスを取る */
+.language-button {
+	padding: 0.35rem 0.85rem;
+}
+
+/* =========================================================
+   Language switcher: single capsule with two segments
+   ========================================================= */
+
+.language-switcher {
+	display: inline-flex;
+	gap: 0;
+	margin-left: 1rem;
+	border: 1px solid var(--color-primary);
+	border-radius: 999px;
+	background-color: var(--color-white);
+	overflow: hidden;
+	/* 中のボタンをカプセルの形で切り抜く */
+}
+
+.language-button {
+	min-width: 3rem;
+	padding: 0.35rem 1rem;
+	border: none;
+	border-radius: 0;
+	background-color: transparent;
+	color: var(--color-primary);
+	font-weight: 700;
+	line-height: 1.5;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* 真ん中の区切り線 */
+.language-button+.language-button {
+	border-left: 1px solid var(--color-primary);
+}
+
+/* 選択している方：青 */
+.language-button.active-language {
+	background-color: var(--color-primary);
+	color: var(--color-white);
+}
+
+/* 選択していない方にカーソルを重ねる／キー操作でフォーカス：薄いグレー */
+.language-button:not(.active-language):hover,
+.language-button:not(.active-language):focus {
+	background-color: var(--color-light-grey);
+	color: var(--color-primary);
+}
+
+/* フォーカスの枠がカプセルの外にはみ出して切れないよう内側に出す */
+.language-button:focus-visible {
+	outline-offset: -3px;
+}
+
+
+/* =========================================================
+   Hamburger menu button (three lines -> X)
+   ========================================================= */
+
+.menu-toggle {
+	position: relative;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 1px solid var(--color-border);
+	border-radius: 50%;
+	background-color: var(--color-white);
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.menu-toggle:hover,
+.menu-toggle:focus {
+	background-color: var(--color-light-grey);
+}
+
+.menu-toggle-bar {
+	position: absolute;
+	left: 50%;
+	width: 20px;
+	height: 2px;
+	margin-left: -10px;
+	border-radius: 2px;
+	background-color: var(--color-text);
+	transition: transform 0.3s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.menu-toggle-bar:nth-child(1) {
+	top: 14px;
+}
+
+.menu-toggle-bar:nth-child(2) {
+	top: 21px;
+}
+
+.menu-toggle-bar:nth-child(3) {
+	top: 28px;
+}
+
+/* 開いたとき：上下の線が中央へ動いて×になり、真ん中の線は消える */
+.menu-toggle[aria-expanded="true"] {
+	border-color: var(--color-primary);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-bar {
+	background-color: var(--color-primary);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(1) {
+	transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(2) {
+	opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(3) {
+	transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.menu-toggle-bar {
+		transition: none;
+	}
+}
+
+/* =========================================================
+   Mobile menu: small panel behind the links + staggered fade-in
+   - 開くたびに必ず最初から再生（keyframes）
+   - 閉じたら全部すぐ初期状態にリセット（連打しても崩れない）
+   ========================================================= */
+
+@media screen and (max-width: 800px) {
+
+	/* ---- 言語切り替えとメニューボタンの間隔 ---- */
+	.primary-navigation {
+		gap: 1rem;
+	}
+
+	.language-switcher {
+		order: 1;
+		margin-left: 0;
+	}
+
+	.menu-toggle {
+		order: 2;
+	}
+
+	.site-header {
+		overflow: visible;
+	}
+
+	/* ---- 閉じている状態：見えない・触れない・アニメーションなし ---- */
+	.nav-list,
+	.nav-list.is-open {
+		display: flex;
+	}
+
+	.nav-list {
+		position: absolute;
+		top: 100%;
+		right: 0.75rem;
+		width: auto;
+		margin: 0.5rem 0 0;
+		padding: 1.1rem 1.6rem;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 0.9rem;
+		border-radius: 1.2rem;
+		background-color: rgba(255, 255, 255, 0.7);
+		-webkit-backdrop-filter: blur(6px);
+		backdrop-filter: blur(6px);
+		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+	}
+
+	.nav-list a {
+		display: block;
+		padding: 0.2rem 0;
+		font-size: 0.95rem;
+	}
+
+	/* ---- 開いている状態：パネルが現れ、項目が上から順に右からフェードイン ---- */
+	.nav-list.is-open {
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+		animation: nav-panel-in 0.5s ease both;
+	}
+
+	/* ページ読み込み時の .reveal と同じ：0.8秒 / ease / 40px
+	   both = 遅延中も開始位置（透明・右にずれた状態）で待つ */
+	.nav-list.is-open li {
+		animation: nav-item-in 0.8s ease both;
+	}
+
+	.nav-list.is-open li:nth-child(1) {
+		animation-delay: 0.05s;
+	}
+
+	.nav-list.is-open li:nth-child(2) {
+		animation-delay: 0.15s;
+	}
+
+	.nav-list.is-open li:nth-child(3) {
+		animation-delay: 0.25s;
+	}
+
+	.nav-list.is-open li:nth-child(4) {
+		animation-delay: 0.35s;
+	}
+}
+
+@keyframes nav-panel-in {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes nav-item-in {
+	from {
+		opacity: 0;
+		transform: translateX(40px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+/* =========================================================
+   Events archive: year select + vertical timeline
+   ※ style.css の末尾に追記してください
+   ========================================================= */
+
+/* 旧 .event-highlights と同じグレー背景（全幅） */
+.event-archive {
+	background-color: var(--color-light-grey);
+	width: 100%;
+	max-width: none;
+	padding-inline: max(1rem, calc((100% - var(--max-width)) / 2));
+}
+
+/* タイムラインと「ホームに戻る」の間隔 */
+#archive-timeline {
+	margin-bottom: 3rem;
+}
+
+/* ---- 年プルダウン ---- */
+.archive-controls {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 1.5rem 0 2rem;
+}
+
+.archive-controls label {
+	font-weight: 700;
+}
+
+#archive-year {
+	min-width: 8rem;
+	padding: 0.55rem 2.6rem 0.55rem 1.1rem;
+	border: 1px solid var(--color-primary);
+	border-radius: var(--radius-pill, 999px);
+	background-color: var(--color-white);
+	/* ▼ を自前で描いて、右端から少し離す */
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231689e8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 1.1rem center;
+	background-size: 12px 8px;
+	-webkit-appearance: none;
+	appearance: none;
+	color: var(--color-primary);
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+#archive-year:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+/* ---- タイムライン ----
+   左：月ラベル / 線上：丸い目印 / 右：カード */
+.timeline {
+	--tl-label: 5rem;
+	position: relative;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* 縦線 */
+.timeline::before {
+	content: "";
+	position: absolute;
+	top: 0.9rem;
+	bottom: 0;
+	left: var(--tl-label);
+	width: 2px;
+	transform: translateX(-50%);
+	background-color: var(--color-border);
+}
+
+.timeline-item {
+	position: relative;
+	display: grid;
+	grid-template-columns: var(--tl-label) minmax(0, 1fr);
+	padding-bottom: 1.5rem;
+}
+
+.timeline-item:last-child {
+	padding-bottom: 0;
+}
+
+/* 丸い目印（すべてのイベントに付く） */
+.timeline-item::before {
+	content: "";
+	position: absolute;
+	top: 0.7rem;
+	left: var(--tl-label);
+	width: 14px;
+	height: 14px;
+	transform: translateX(-50%);
+	border: 3px solid var(--color-primary);
+	border-radius: 50%;
+	background-color: var(--color-white);
+	z-index: 1;
+}
+
+.timeline-month {
+	padding: 0.35rem 1.4rem 0 0;
+	color: var(--color-primary);
+	font-size: 1.15rem;
+	font-weight: 900;
+	text-align: right;
+	line-height: 1.4;
+}
+
+.timeline-card {
+	margin-left: 1.4rem;
+	min-width: 0;
+	/* 画像ギャラリーが横にはみ出してもカード幅を保つ */
+	padding: 1.25rem 1.5rem;
+	background-color: var(--color-white);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-card, 1.2rem);
+}
+
+.timeline-card .upcoming-badge {
+	display: inline-block;
+	margin-bottom: 0.5rem;
+}
+
+.timeline-card h4 {
+	display: block;
+	margin: 0;
+	padding: 0;
+	background: none;
+}
+
+.timeline-desc {
+	margin-top: 0.9rem;
+}
+
+.timeline-desc p {
+	margin-bottom: 0.6rem;
+}
+
+/* ---- 画像ギャラリー：はみ出したら横スクロール ---- */
+.timeline-gallery {
+	display: flex;
+	gap: 0.75rem;
+	margin-top: 1rem;
+	padding-bottom: 0.5rem;
+	overflow-x: auto;
+	scroll-snap-type: x proximity;
+}
+
+.timeline-gallery img {
+	flex: none;
+	width: auto;
+	height: 250px;
+	max-width: none;
+	border-radius: 0.6rem;
+	scroll-snap-align: start;
+}
+
+/* ---- スマホ：月ラベルをカードの上に出し、線は左端に寄せる ---- */
+@media screen and (max-width: 600px) {
+	.timeline {
+		--tl-line: 7px;
+	}
+
+	.timeline::before {
+		left: var(--tl-line);
+	}
+
+	.timeline-item {
+		display: block;
+		padding-left: 2rem;
+	}
+
+	.timeline-item::before {
+		left: var(--tl-line);
+	}
+
+	.timeline-month {
+		display: block;
+		padding: 0;
+		text-align: left;
+	}
+
+	.timeline-item.has-month .timeline-month {
+		margin-bottom: 0.4rem;
+	}
+
+	/* 月ラベルが無い行は空の span を詰める */
+	.timeline-item:not(.has-month) .timeline-month {
+		display: none;
+	}
+
+	.timeline-card {
+		margin-left: 0;
+		padding: 1rem;
+	}
+
+	.timeline-gallery img {
+		height: 160px;
+	}
+}
+
+/* =========================================================
+   Sub-page hero titles: 左から白がふわっと溶けるグラデーション
+   ※ style.css の末尾に追記してください
+   （前回のパネル版・暗いオーバーレイ版は削除してこちらに置き換え）
+   ========================================================= */
+
+/* 全面の白い膜ではなく、左側だけ白 → 右へ透明に。右側の写真は元の明るさのまま */
+.hero-about::after,
+.hero-events::after,
+.hero-sns::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg,
+			rgba(255, 255, 255, 0.78) 0%,
+			rgba(255, 255, 255, 0.55) 30%,
+			rgba(255, 255, 255, 0) 65%);
+	z-index: 1;
+}
+
+/* パネルは使わない */
+.hero-about-content,
+.hero-events-content,
+.hero-sns-content {
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	box-shadow: none;
+}
+
+.hero-about-content h1,
+.hero-events-content h1,
+.hero-sns-content h1 {
+	margin: 0;
+	color: var(--color-text);
+	text-shadow: none;
+	/* 3ページ共通のタイトルサイズ（ここだけ変えれば全部そろう） */
+	font-size: clamp(1.8rem, 4vw, 2.8rem);
+	font-weight: 900;
+	line-height: 1.35;
+}
+
+/* スマホ：画面が狭く写真が隠れやすいので、白を少し長めに */
+@media screen and (max-width: 800px) {
+
+	.hero-about::after,
+	.hero-events::after,
+	.hero-sns::after {
+		background: linear-gradient(90deg,
+				rgba(255, 255, 255, 0.78) 0%,
+				rgba(255, 255, 255, 0.5) 50%,
+				rgba(255, 255, 255, 0) 100%);
+	}
+
+	.hero-about-content,
+	.hero-events-content,
+	.hero-sns-content {
+		left: 1rem;
+		right: 1rem;
+		max-width: none;
+	}
+
+	.hero-about-content h1,
+	.hero-events-content h1,
+	.hero-sns-content h1 {
+		font-size: clamp(1.5rem, 6vw, 2rem);
+	}
 }
